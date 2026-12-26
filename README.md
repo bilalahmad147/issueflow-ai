@@ -46,3 +46,49 @@ Under development.
 ## Author
 
 Bilal Ahmad
+
+
+## Backend Setup
+
+### Prerequisites
+
+- Node.js (supported LTS version)
+- npm
+- Git
+
+### Installation
+
+Clone the repository and navigate to the backend:
+
+```bash
+cd backend
+npm ci
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Type Checking
+
+```bash
+npm run typecheck
+```
+
+### Production Build
+
+```bash
+npm run build
+npm start
+```
+
+### Health Check
+
+GET http://localhost:3000/health
+
+The endpoint returns HTTP 200 when the API
+is running successfully.
+
+The default port is 3000.
