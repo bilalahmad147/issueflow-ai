@@ -1,6 +1,10 @@
 {
-  "name": "backend",
-  "version": "1.0.0",
+  "name": "issueflow-ai-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend API for IssueFlow AI",
+  "author": "Bilal Ahmad",
+  "license": "MIT",
   "main": "dist/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -10,9 +14,6 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "express": "^5.3.0"
   },
