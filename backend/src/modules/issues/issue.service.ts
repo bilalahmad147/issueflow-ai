@@ -7,18 +7,11 @@ import type {
     UpdateBugReport
 } from "./issue.types.js";
 
-const reports: BugReport[] = [];
+import { checkCompleteness } from "./issue.completeness.js";
 
-export function checkCompleteness(input: CreateBugReport): boolean {
-    return Boolean(
-        input.title.trim() &&
-        input.description.trim() &&
-        input.observedBehaviour?.trim() &&
-        input.expectedBehaviour?.trim() &&
-        input.reproductionSteps?.length &&
-        input.reproductionSteps.every(step => step.trim().length > 0)
-    );
-}
+export { checkCompleteness } from "./issue.completeness.js";
+
+const reports: BugReport[] = [];
 
 export async function createReport(input: CreateBugReport): Promise<BugReport> {
     const now = new Date().toISOString();
