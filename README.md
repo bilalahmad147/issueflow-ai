@@ -113,24 +113,47 @@ HTTP creation, updates, deletion and filtering are planned for later work.
 
 ### Verification
 
-From backend:
+Run these commands from the repository root in PowerShell.
 
-```bash
+```powershell
+cd backend
 npm ci
 npm run typecheck
-npm run build
-npx tsx src/modules/issues/issue.demo.ts
-npm run dev
+npm test
 ```
 
-With the server running, send GET requests in Postman (or curl):
+`npm test` builds the backend, runs the existing issue service assertions
+and starts a temporary local server for five HTTP tests. The tests cover
+health, empty and populated lists, a missing ID and a successful lookup
+by ID. Test reports exist only in the test process.
 
-```bash
-curl -i http://localhost:3000/health
-curl -i http://localhost:3000/api/issues
-curl -i http://localhost:3000/api/issues/123
+### Postman checks
+
+After `npm test`, run `npm start` in the backend directory. Send these
+GET requests in Postman with no request body.
+
+| URL | Expected response on a fresh server |
+| --- | --- |
+| `http://localhost:3000/health` | 200 with `data.status` equal to `"healthy"` |
+| `http://localhost:3000/api/issues` | 200 with `data: []` |
+| `http://localhost:3000/api/issues/123` | 404 with `success: false` and `data: null` |
+
+To test a successful lookup manually, stop the server with Ctrl+C.
+Run this optional PowerShell example from `backend` after the build.
+It creates one temporary report in the same process as the server.
+
+```powershell
+@'
+import { createReport } from "./dist/modules/issues/issue.service.js";
+await createReport({
+    title: "Login button is unresponsive",
+    description: "Clicking the button has no effect.",
+    priority: "high"
+});
+await import("./dist/server.js");
+'@ | node --input-type=module
 ```
 
-Expect 200, 200 with an empty array, and 404 respectively on a fresh
-server. A successful lookup of a populated report requires a controlled
-same-process test fixture or the future creation endpoint.
+Send `GET http://localhost:3000/api/issues` again. Copy `data[0].id`,
+replace `123` in the last URL with that ID and send the request.
+Expect 200 and the same report in `data`. Stop with Ctrl+C to discard it.
