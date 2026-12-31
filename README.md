@@ -92,3 +92,45 @@ The endpoint returns HTTP 200 when the API
 is running successfully.
 
 The default port is 3000.
+
+### Available HTTP endpoints
+
+Base URL: `http://localhost:3000` (default local port).
+
+| Method | Path | Expected status |
+| --- | --- | --- |
+| GET | /health | 200 |
+| GET | /api/issues | 200 (including an empty collection) |
+| GET | /api/issues/:id | 200 if found, 404 otherwise |
+
+Responses use the existing JSON envelope: success, message and data.
+A missing report returns success: false, message: "Report not found",
+and data: null. An empty collection returns success: true and data: [].
+
+Reports are stored in memory. A fresh server starts with no reports.
+Running the issue demo in another process does not populate the server.
+HTTP creation, updates, deletion and filtering are planned for later work.
+
+### Verification
+
+From backend:
+
+```bash
+npm ci
+npm run typecheck
+npm run build
+npx tsx src/modules/issues/issue.demo.ts
+npm run dev
+```
+
+With the server running, send GET requests in Postman (or curl):
+
+```bash
+curl -i http://localhost:3000/health
+curl -i http://localhost:3000/api/issues
+curl -i http://localhost:3000/api/issues/123
+```
+
+Expect 200, 200 with an empty array, and 404 respectively on a fresh
+server. A successful lookup of a populated report requires a controlled
+same-process test fixture or the future creation endpoint.
